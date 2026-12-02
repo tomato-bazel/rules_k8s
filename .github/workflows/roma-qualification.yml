@@ -79,6 +79,8 @@ jobs:
           build-args: //docs/...
           test-args: //examples/smoke/...
       - name: Run remaining Kubernetes scopes with published Roma
+        id: remaining_roma
+        if: ${{ !cancelled() && steps.qualification.outputs.executable != '' && steps.qualification.outputs.module-sources != '' }}
         shell: bash
         env:
           HOME: ${ steps.environment.outputs.home }
@@ -87,14 +89,16 @@ jobs:
           MODULE_SOURCES: ${ steps.qualification.outputs.module-sources }
         run: |
           set -euo pipefail
-          "$ROMA" build --fetched "$MODULE_SOURCES" //examples/smoke/...
-          "$ROMA" test --fetched "$MODULE_SOURCES" //crd/private/driver/...
-          "$ROMA" test --fetched "$MODULE_SOURCES" //k8s/private/bundle/...
-          "$ROMA" test --fetched "$MODULE_SOURCES" //validate/private/crd2jsonschema/...
+          failed=0
+          "$ROMA" build --fetched "$MODULE_SOURCES" //examples/smoke/... || failed=1
+          "$ROMA" test --fetched "$MODULE_SOURCES" //crd/private/driver/... || failed=1
+          "$ROMA" test --fetched "$MODULE_SOURCES" //k8s/private/bundle/... || failed=1
+          "$ROMA" test --fetched "$MODULE_SOURCES" //validate/private/crd2jsonschema/... || failed=1
+          exit "$failed"
       - name: Record artifact hashes and missing paths
         if: ${{ !cancelled() }}
         env:
-          QUALIFICATION: ${{ steps.qualification.outcome }}
+          QUALIFICATION: ${{ steps.qualification.outcome == 'success' && steps.remaining_roma.outcome == 'success' && 'success' || 'failure' }}
           SOURCE_CHECKOUT: ${{ steps.source.outcome }}
         shell: bash
         run: |
