@@ -85,8 +85,10 @@ jobs:
             ${{ env.BAZEL_REGISTRY }}
           build-args: |
             //docs/...
-            --jobs=4
-          test-args: //examples/smoke/...
+            --jobs=2
+          test-args: |
+            //examples/smoke/...
+            --jobs=2
       - name: Run remaining Kubernetes scopes with published Roma
         id: remaining_roma
         if: ${{ !cancelled() && steps.qualification.outputs.executable != '' && steps.qualification.outputs.module-sources != '' }}
@@ -101,10 +103,10 @@ jobs:
         run: |
           set -euo pipefail
           failed=0
-          "$ROMA" build --fetched "$MODULE_SOURCES" //examples/smoke/... || failed=1
-          "$ROMA" test --fetched "$MODULE_SOURCES" //crd/private/driver/... || failed=1
-          "$ROMA" test --fetched "$MODULE_SOURCES" //k8s/private/bundle/... || failed=1
-          "$ROMA" test --fetched "$MODULE_SOURCES" //validate/private/crd2jsonschema/... || failed=1
+          "$ROMA" build --fetched "$MODULE_SOURCES" --jobs=2 //examples/smoke/... || failed=1
+          "$ROMA" test --fetched "$MODULE_SOURCES" --jobs=2 //crd/private/driver/... || failed=1
+          "$ROMA" test --fetched "$MODULE_SOURCES" --jobs=2 //k8s/private/bundle/... || failed=1
+          "$ROMA" test --fetched "$MODULE_SOURCES" --jobs=2 //validate/private/crd2jsonschema/... || failed=1
           exit "$failed"
       - name: Record artifact hashes and missing paths
         if: ${{ !cancelled() }}
