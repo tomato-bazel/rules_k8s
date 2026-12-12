@@ -74,11 +74,12 @@ set -uo pipefail
 # GitHub URL — it would make every validate a NETWORK fetch, which is not a
 # thing a build may depend on (and would fail outright on RBE). Only schemas
 # produced in this build, plus any the caller vendored, are used.
+# The trailing slash lets kubeconform walk a symlinked runfiles directory.
 "{kubeconform}" \\
   -schema-location '{schemas}/{{{{.Group}}}}/{{{{.ResourceKind}}}}_{{{{.ResourceAPIVersion}}}}.json' \\
   {core} \\
   -summary {strict} {skip} \\
-  "{bundle}"
+  "{bundle}/"
 rc=$?
 if [ $rc -ne 0 ]; then
   echo "" >&2

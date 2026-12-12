@@ -102,3 +102,12 @@ oci.pull(
     platforms = ["linux/amd64"],
 )
 use_repo(oci, "rules_k8s_distroless_static", "rules_k8s_distroless_static_linux_amd64")
+
+# The example and test toolchains are only needed when this is the root module.
+# Consumers opt into the toolchains used by their own targets.
+register_toolchains(
+    "//crd:default_k8s_crd_toolchain",
+    "//validate:default_kubeconform_toolchain",
+    "//kubectl:default_kubectl_toolchain",
+    dev_dependency = True,
+)
