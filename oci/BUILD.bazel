@@ -1,5 +1,4 @@
 load("@bazel_skylib//:bzl_library.bzl", "bzl_library")
-load("@rules_oci//oci:pull.bzl", "oci_pull")
 
 package(default_visibility = ["//visibility:public"])
 

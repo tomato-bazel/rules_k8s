@@ -35,9 +35,9 @@ k8s_operator_image(
 py_test(
     name = "image_is_linux_amd64_test",
     srcs = ["assert_image.py"],
-    main = "assert_image.py",
     # The transitioned IMAGE, not the layer target: a direct dep on the layer
     # resolves in the default configuration and hands back a host-arch binary.
     data = [":operator-image"],
     env = {"LAYOUT": "$(rootpath :operator-image)"},
+    main = "assert_image.py",
 )

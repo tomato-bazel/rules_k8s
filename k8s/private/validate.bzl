@@ -33,6 +33,7 @@ def _validate_impl(ctx):
     schema_dir = ctx.actions.declare_directory(ctx.label.name + ".schemas")
     conv_args = ctx.actions.args()
     conv_args.add("-out", schema_dir.path)
+
     # Strictness must be baked into the SCHEMA — kubeconform's -strict flag does
     # not itself forbid unknown fields (upstream ships a separate strict schema
     # set for that; hence its {{.StrictSuffix}} template var). Passing -strict

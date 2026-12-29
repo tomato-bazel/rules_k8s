@@ -30,6 +30,7 @@ def _object_impl(ctx):
             mnemonic = "K8sVerifyObject",
             progress_message = "Verifying %{label}",
         )
+
         # The marker rides in the default outputs so `bazel build` on this target
         # actually runs the check. An empty declared output is what makes a pure
         # check cacheable (rules_helm's helm_lint does the same).
