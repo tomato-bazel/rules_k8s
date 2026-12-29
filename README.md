@@ -1,3 +1,4 @@
+<!-- Generated from //docs:README.md.tmpl. Edit that file, then: bazel run //docs:module_readme.write -->
 # rules_k8s
 
 Kubernetes CRDs as build artifacts. `k8s_crd_library` runs controller-tools as a
@@ -97,26 +98,30 @@ rules_go's own `gopackagesdriver` can't be used directly — it shells out to
 
 ## Install
 
-`.bazelrc`:
+Add the registry to `.bazelrc`. Bazel asks registries in order, so keep it first:
 
 ```
 common --registry=https://registry.tbzl.dev/
 common --registry=https://bcr.bazel.build/
-
-# Register the CRD toolchain. This goes in .bazelrc and NOT MODULE.bazel:
-# register_toolchains() propagates to every consumer, which would drag a Go SDK
-# into the Rust services that only ever READ CRD schemas.
-common --extra_toolchains=@rules_k8s//crd:default_k8s_crd_toolchain
 ```
 
-`MODULE.bazel`:
+Then in `MODULE.bazel`:
 
-```python
+```starlark
 bazel_dep(name = "rules_k8s", version = "0.0.3")
 
 # Only repos that actually RUN controller-gen need these.
 bazel_dep(name = "rules_go", version = "0.60.0")
 bazel_dep(name = "gazelle", version = "0.51.0")
+```
+
+`.bazelrc` also needs:
+
+```
+# Register the CRD toolchain. This goes in .bazelrc and NOT MODULE.bazel:
+# register_toolchains() propagates to every consumer, which would drag a Go SDK
+# into the Rust services that only ever READ CRD schemas.
+common --extra_toolchains=@rules_k8s//crd:default_k8s_crd_toolchain
 ```
 
 ## Rules
@@ -272,3 +277,9 @@ modules would rot silently against the upstream file — worse than an honest ga
 
 MIT. `//crd/private/driver` contains files vendored from rules_go under
 Apache-2.0; each retains its original header.
+
+## API reference
+
+- [`crd_providers.md`](docs/crd_providers.md): `K8sCrdInfo`, `K8sTransitiveSchemasInfo`
+- [`crd_toolchains.md`](docs/crd_toolchains.md): `k8s_crd_toolchain`, `K8sCrdToolchainInfo`
+- [`k8s_defs.md`](docs/k8s_defs.md): `k8s_bundle`, `k8s_diff`, `k8s_object`, `K8sBundleInfo`, `K8sObjectInfo` and more
