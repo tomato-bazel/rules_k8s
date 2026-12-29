@@ -1,5 +1,5 @@
 # The org registry chain (rules_k8s itself is published here).
-common --registry=https://registry.fastverk.com/
+common --registry=https://registry.tbzl.dev/
 common --registry=https://bcr.bazel.build/
 
 # Register the CRD codegen toolchain for rules_k8s's OWN build — its tests and
@@ -27,3 +27,6 @@ test --test_output=errors
 # toolchain above: .bazelrc, not register_toolchains() in MODULE.bazel.
 common --extra_toolchains=@rules_k8s//validate:default_kubeconform_toolchain
 common --extra_toolchains=@rules_k8s//kubectl:default_kubectl_toolchain
+
+# Docs need protoc. Take the released binary instead of compiling it for minutes.
+build --@@protobuf+//bazel/toolchains:prefer_prebuilt_protoc=true

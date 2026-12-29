@@ -100,7 +100,7 @@ rules_go's own `gopackagesdriver` can't be used directly — it shells out to
 `.bazelrc`:
 
 ```
-common --registry=https://registry.fastverk.com/
+common --registry=https://registry.tbzl.dev/
 common --registry=https://bcr.bazel.build/
 
 # Register the CRD toolchain. This goes in .bazelrc and NOT MODULE.bazel:
@@ -112,7 +112,7 @@ common --extra_toolchains=@rules_k8s//crd:default_k8s_crd_toolchain
 `MODULE.bazel`:
 
 ```python
-bazel_dep(name = "rules_k8s", version = "0.0.2")
+bazel_dep(name = "rules_k8s", version = "0.0.3")
 
 # Only repos that actually RUN controller-gen need these.
 bazel_dep(name = "rules_go", version = "0.60.0")

@@ -17,7 +17,7 @@ k8s_crd_library(
     name = "crds",
     group = "smoke.rules-k8s.dev",
     visibility = ["//visibility:public"],
-    deps = ["//examples/smoke/api/v1:v1"],
+    deps = ["//examples/smoke/api/v1"],
 )
 
 # THE test of this whole ruleset.
